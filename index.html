@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>영상통화</title>
+
+<style>
+body {
+  margin: 0;
+  background: black;
+  color: white;
+  font-family: sans-serif;
+}
+
+.call-ui {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* 영상 */
+video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 상단 정보 */
+.top {
+  position: absolute;
+  top: 30px;
+  width: 100%;
+  text-align: center;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* 통화 시간 */
+.timer {
+  position: absolute;
+  top: 60px;
+  width: 100%;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* 하단 버튼 */
+.bottom {
+  position: absolute;
+  bottom: 50px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* 종료 버튼 */
+.end-btn {
+  width: 70px;
+  height: 70px;
+  background: red;
+  border-radius: 50%;
+  border: none;
+  font-size: 16px;
+  color: white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="call-ui">
+
+  <div class="top" id="name">연결중...</div>
+  <div class="timer" id="timer">00:00</div>
+
+  <video id="video" playsinline></video>
+
+  <div class="bottom">
+    <button class="end-btn" onclick="endCall()">종료</button>
+  </div>
+
+</div>
+
+<script>
+// 👉 영상 리스트 (여기만 바꾸면 됨)
+const videos = [
+  {
+    src: "https://www.youtube.com/watch?v=pLGkJf08YeQ",
+    name: "조빈"
+  },
+  {
+    src: "영상주소2.mp4",
+    name: "선수2"
+  },
+  {
+    src: "영상주소3.mp4",
+    name: "선수3"
+  }
+];
+
+// 랜덤 선택
+const random = videos[Math.floor(Math.random() * videos.length)];
+
+// 영상 설정
+const video = document.getElementById("video");
+video.src = random.src;
+
+// 이름 표시
+const nameEl = document.getElementById("name");
+
+// 클릭 후 재생 (모바일 자동재생 방지 대응)
+video.addEventListener("click", () => {
+  video.play();
+  nameEl.innerText = random.name + " (영상통화 중)";
+  startTimer();
+});
+
+// 통화시간
+let sec = 0;
+function startTimer(){
+  setInterval(() => {
+    sec++;
+    let m = String(Math.floor(sec / 60)).padStart(2, '0');
+    let s = String(sec % 60).padStart(2, '0');
+    document.getElementById("timer").innerText = `${m}:${s}`;
+  }, 1000);
+}
+
+// 종료 버튼
+function endCall(){
+  alert("통화 종료!");
+  window.location.reload();
+}
+
+</script>
+
+</body>
+</html>
